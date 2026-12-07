@@ -49,3 +49,136 @@ con_traffic <- DBI::dbConnect(
 )
 ```
 
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "counts"
+
+SELECT COUNT(*)
+FROM ca_san_francisco_2020_04_01;
+
+```
+
+
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+
+SELECT subject_sex, COUNT(*) AS n
+FROM ca_san_francisco_2020_04_01
+GROUP BY subject_sex
+ORDER BY n DESC;
+
+```
+
+## San Francisco
+
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+
+DESCRIBE ca_san_francisco_2020_04_01;
+
+```
+
+
+The code below is to categorize time of arrest into different times of day and count the average arrests during each time frame into a "stops_by_time" table.
+
+The time would be categorized with these boundaries:
+
+* Early morning (2:00am - 7:00am)
+* Morning (7:01am - 11:59am)
+* Afternoon (12pm - 5pm)
+* Evening (5:01pm - 10pm)
+* Night (10pm - 1:59am)
+* NULL (when time is NULL)
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "stops_by_time"
+--| max.print: -1
+
+SELECT CASE
+         WHEN `time` IS NULL        THEN NULL
+         WHEN `time` <  '02:00:00'  THEN 'Night'
+         WHEN `time` <= '07:00:00'  THEN 'Early morning'
+         WHEN `time` <  '12:00:00'  THEN 'Morning'
+         WHEN `time` <= '17:00:00'  THEN 'Afternoon'
+         WHEN `time` <= '22:00:00'  THEN 'Evening'
+         ELSE 'night'
+       END AS time_of_day,
+       COUNT(*) AS n_stops,
+       SUM(arrest_made) AS n_arrests,
+       AVG(arrest_made) AS arrest_rate
+FROM ca_san_francisco_2020_04_01
+WHERE `time` IS NOT NULL
+GROUP BY time_of_day;
+```
+
+Similarly, the code below categorizes time of arrest into different times of day displays all ages of drivers who get arrested during each time into a "ages_by_time" table.
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "ages_by_time"
+--| max.print: -1
+
+SELECT CASE
+         WHEN `time` IS NULL        THEN NULL
+         WHEN `time` <  '02:00:00'  THEN 'Night'
+         WHEN `time` <= '07:00:00'  THEN 'Early morning'
+         WHEN `time` <  '12:00:00'  THEN 'Morning'
+         WHEN `time` <= '17:00:00'  THEN 'Afternoon'
+         WHEN `time` <= '22:00:00'  THEN 'Evening'
+         ELSE 'Night'
+       END AS time_of_day,
+       subject_age
+FROM ca_san_francisco_2020_04_01
+WHERE `time` IS NOT NULL
+AND subject_age IS NOT NULL;
+```
+
+```{r}
+stops_by_time |>
+    ggplot(aes(x = time_of_day, y = arrest_rate)) +
+    geom_col() +
+    labs(
+        x = "Time of day",
+        y = "Arrest Rate",
+        title = "Average arrest rates for given time of day in SF",
+        ) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+```{r}
+ages_by_time |>
+    ggplot(aes(x = time_of_day, y = subject_age)) +
+    geom_boxplot() +
+    labs(
+        x = "Time of day",
+        y = "Age of driver",
+        title = "Arrest ages for given time of day in SF",
+        ) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## San Diego
+
+```{sql}
+--| connection: con_traffic
+--| max.print: -1
+
+DESCRIBE ca_san_diego_2020_04_01;
+
+```
+
+
+```{r}
+DBI::dbDisconnect(con_traffic, shutdown = TRUE)
+
+```
+
+In SQL, only one query per sql chunk
+Remember to disconnect the connection at the end of the work using an r chunk 
+DBI::dbDisconnect(_____, shutdown = TRUE)
+
+____ = name of connection
