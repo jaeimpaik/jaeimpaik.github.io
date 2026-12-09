@@ -136,10 +136,11 @@ GROUP BY time_of_day, reason_for_stop;
 ```
 
 
-Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day
+Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day in SF.
 
 ```{r}
 stops_by_time |>
+    mutate(time_of_day = factor(time_of_day, levels = c("Early morning", "Morning", "Afternoon", "Evening", "Night"))) |>
     ggplot(aes(x = time_of_day, y = arrest_rate, color = reason_for_stop)) +
     geom_col() +
     labs(
@@ -151,7 +152,7 @@ stops_by_time |>
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-It can be seen above that early morning, between 2:00am - 7:00am
+It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most 
 
 Having explored the four cities above, only San Francisco and Oakland has "Traffic Violation" as a clear reason for stop, so I will be comparing the two cities.
 
