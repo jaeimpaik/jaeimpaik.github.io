@@ -136,12 +136,12 @@ stops_by_time |>
         x = "Time of day",
         y = "Arrest Rate",
         color = "Arrest Reason",
-        title = "Average arrest rates for traffic violation and DUI for given time of day in SF",
+        title = "Average arrest rates for traffic violations and DUI for given time of day in SF",
         ) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most arrests. Proportionately there are a lot more arrests for DUI than for moving violations the two times. I really wonder why there is such a stark difference, given that the sheer quantity of arrests for traffic violations was a lot more than DUI. There are a few possible reasons why this distribution of arrests across time might be the case, one key reason being how dark it is during these two times of day. Given how minimal streetlamps there are, especially on highways, in California, and how dark the roads could get, it makes sense that early morning and night times there are more crashes because of difficulty driving in the dark. Also, given that there are usually less cars on the road during this time of day, drivers are perhaps less cautious. In terms of DUI, the proportionately large number of arrests during this time might be because people tend to drink in the evening, and get caught driving after they drink (I think less people drink and drive during the day).
+It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most arrests. Proportionately there are a lot more arrests for DUI than for moving violations the two times. I really wonder why there is such a stark difference, given that the sheer quantity of arrests for traffic violations was a lot more than DUI. There are a few possible reasons why this distribution of arrests across time might be the case, one key reason being how dark it is during these two times of day. Given how minimal streetlamps there are, especially on highways in California, and how dark the roads could get, it makes sense that early morning and night times there are more crashes because of difficulty driving in the dark. Also, given that there are usually less cars on the road during this time of day, drivers are perhaps less cautious. In terms of DUI, the proportionately large number of arrests during this time might be because people tend to drink in the evening, and get caught driving after they drink (I think less people drink and drive during the day).
 
 All three cities above had traffic violations (or moving violations) listed as a clear reason for stop, so I will now be comparing San Francisco, Oakland, and San Diego. It will also be a comparison of the proportion of arrests at different times of day, but only for traffic violations and faceted by city.
 
@@ -220,7 +220,7 @@ stops_by_time_traffic |>
     labs(
         x = "Time of day",
         y = "Arrest Rate",
-        title = "Average arrest rates for traffic violation for given time of day in SF vs SD vs Oakland",
+        title = "Average arrest rates for traffic violations for given time of day in SF vs SD vs Oakland",
         ) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
@@ -276,6 +276,7 @@ Then I will make a boxplot using the organized data.
 
 ```{r}
 ages_by_time |>
+    mutate(time_of_day = factor(time_of_day, levels = c("Early morning", "Morning", "Afternoon", "Evening", "Night"))) |>
     ggplot(aes(x = time_of_day, y = subject_age)) +
     geom_boxplot() +
     facet_wrap(~ city) +
@@ -287,7 +288,9 @@ ages_by_time |>
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-From the plot above, at first glance it seems like the age distribution is not highly varied across times of day for both SD and SF.
+From the plot above, at first glance it seems like the age distribution is not too highly varied across times of day for both SD and SF. The shape of the box plots across time looks similar for both cities. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning (7:01am - 11:59am) is slightly higher for both SD and SF, at around 37 years old, and the afternoon (12pm - 5pm) is also slightly higher median age than the other times of day. The slight increase in average age for these two times makes sense given the age range of people who would be driving to work/ dropping kids off in the morning, then driving back in the afternoon.
+
+The outliers are surprising for me (especially the fact that it reaches to 100 years old!). It is shocking there are people above 75 who are still driving in SD and SF. Perhaps are these mis-entered data points? It seems too old for people to be driving... I would be curious to look more into what types of arrests these outliers were for. 
 
 ```{r}
 DBI::dbDisconnect(con_traffic, shutdown = TRUE)
