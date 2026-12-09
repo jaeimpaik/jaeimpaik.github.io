@@ -78,7 +78,7 @@ From the above tables, it seems like the observational unit is a single stop/ pu
 
 ## Arrests & Time of Day
 
-For this section, I am curious to answer whether there is a time of day (eg. early morning, late evening) where there are the greatest average arrests, specifically for reasons of traffic collision and DUI checks. I will begin with San Francisco only, then compare with other cities. I will first understand what the variable types are for the San Francisco table so that I won't accidentally perform numeric operations on a string variable.
+For this section, I am curious to answer whether there is a time of day (eg. early morning, late evening) where there are the greatest average arrests, specifically for reasons of moving (traffic) violation and DUI checks. I will begin with San Francisco only. I will first understand what the variable types are for the San Francisco table so that I won't accidentally perform numeric operations on a string variable.
 
 ```{sql}
 --| connection: con_traffic
@@ -120,12 +120,12 @@ SELECT CASE
        AVG(arrest_made) AS arrest_rate
 FROM ca_san_francisco_2020_04_01
 WHERE `time` IS NOT NULL
-  AND reason_for_stop IN ('Traffic Collision','DUI Check')
+  AND reason_for_stop IN ('Moving Violation','DUI Check')
 GROUP BY time_of_day, reason_for_stop;
 ```
 
 
-Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day in SF.
+Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day in Oakland.
 
 ```{r}
 stops_by_time |>
@@ -143,7 +143,7 @@ stops_by_time |>
 
 It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most arrests. Proportionately there are more arrests for traffic violations than DUI for the two times. There are a few possible reasons why I think this may be the case, a key reason being how dark it is during these two times of day. Given how minimal streetlamps there are, especially on highways, in California, and how dark the roads could get, it makes sense that early morning and night times there are more crashes because of difficulty driving in the dark. Also, given that there are usually less cars on the road during this time of day, drivers are perhaps less cautious. In terms of DUI, the proportionately large number of arrests during this time might be because people tend to drink in the evening, and get caught driving after they drink (I think less people drink and drive during the day).
 
-Having explored the three cities above, only San Francisco and Oakland has "Traffic Violation" as a clear reason for stop, so I will now be comparing the two cities. It will also be a comparison of the proportion of arrests at different times of day, but only for traffic violations and faceted by city.
+All three cities above had traffic violations (or moving violations) listed as a clear reason for stop, so I will now be comparing San Francisco, Oakland, and San Diego. It will also be a comparison of the proportion of arrests at different times of day, but only for traffic violations and faceted by city.
 
 ```{sql}
 --| connection: con_traffic
@@ -163,7 +163,7 @@ SELECT 'San Francisco' AS city,
        AVG(arrest_made) AS arrest_rate
 FROM ca_san_francisco_2020_04_01
 WHERE `time` IS NOT NULL
-  AND reason_for_stop = 'Traffic Collision'
+  AND reason_for_stop = 'Moving Violation'
 GROUP BY time_of_day, reason_for_stop
 
 UNION ALL
@@ -184,7 +184,28 @@ SELECT 'Oakland' AS city,
 FROM ca_oakland_2020_04_01
 WHERE `time` IS NOT NULL
   AND reason_for_stop = 'Traffic Violation'
-GROUP BY time_of_day, reason_for_stop;
+GROUP BY time_of_day, reason_for_stop
+
+UNION ALL
+
+SELECT 'San Diego' AS city,
+       CASE
+         WHEN `time` IS NULL        THEN NULL
+         WHEN `time` <  '02:00:00'  THEN 'Night'
+         WHEN `time` <= '07:00:00'  THEN 'Early morning'
+         WHEN `time` <  '12:00:00'  THEN 'Morning'
+         WHEN `time` <= '17:00:00'  THEN 'Afternoon'
+         WHEN `time` <= '22:00:00'  THEN 'Evening'
+         ELSE 'Night'
+       END AS time_of_day,
+       reason_for_stop,
+       COUNT(*) AS n_stops,
+       AVG(arrest_made) AS arrest_rate
+FROM ca_san_diego_2020_04_01
+WHERE `time` IS NOT NULL
+  AND reason_for_stop = 'Moving Violation'
+GROUP BY time_of_day, reason_for_stop
+
 ```
 
 ```{r}
@@ -202,14 +223,14 @@ stops_by_time_traffic |>
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-Comparing Oakland and SF, it seems like 
+Comparing Oakland and SF, the first observation is that the arrest rate is much higher in SF in comparison to Oakland for traffic violations. 
 
 
 ## Driver Age & Time of Day
 
-In this next section, I am curious if there is a pattern in driver age throughout arrests in different times of day. This time, the reason for arrest doesn't matter, just the age of the driver that was pulled over. San Franciso and San Diego data tables have age as a variable
+In this next section, I am curious if there is a pattern in driver age throughout arrests in different times of day. This time, the reason for arrest doesn't matter, just the age of the driver that was pulled over. San Franciso and San Diego data tables have age as a variable, so I will be comparing these two cities.
 
-Similarly as the section above, the code below categorizes time of arrest into different times of day displays all ages of drivers who get arrested during each time into a "ages_by_time" table.
+Similarly as the section above, the code below categorizes time of arrest into different times of day displays all ages of drivers who get arrested during each time into a "ages_by_time" table for SF and SD.
 
 ```{sql}
 --| connection: con_traffic
@@ -228,7 +249,22 @@ SELECT CASE
        subject_age
 FROM ca_san_francisco_2020_04_01
 WHERE `time` IS NOT NULL
-  AND reason_for_stop = 'Traffic Violation'
+AND subject_age IS NOT NULL
+
+UNION ALL
+
+SELECT CASE
+         WHEN `time` IS NULL        THEN NULL
+         WHEN `time` <  '02:00:00'  THEN 'Night'
+         WHEN `time` <= '07:00:00'  THEN 'Early morning'
+         WHEN `time` <  '12:00:00'  THEN 'Morning'
+         WHEN `time` <= '17:00:00'  THEN 'Afternoon'
+         WHEN `time` <= '22:00:00'  THEN 'Evening'
+         ELSE 'Night'
+       END AS time_of_day,
+       subject_age
+FROM ca_san_diego_2020_04_01
+WHERE `time` IS NOT NULL
 AND subject_age IS NOT NULL;
 ```
 
@@ -245,39 +281,19 @@ ages_by_time |>
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-## San Diego
 
 ```{sql}
 --| connection: con_traffic
 --| max.print: -1
 
-DESCRIBE ca_san_diego_2020_04_01;
+
+SELECT reason_for_stop, COUNT(*) AS n
+FROM ca_san_diego_2020_04_01
+GROUP BY reason_for_stop
+ORDER BY n DESC;
 
 ```
 
-
-```{sql}
---| connection: con_traffic
-
-SELECT DISTINCT reason_for_stop
-FROM ca_san_diego_2020_04_01;
-```
-
-
-```{sql}
---| connection: con_traffic
-
-SELECT DISTINCT reason_for_stop
-FROM ca_san_jose_2020_04_01;
-```
-
-
-```{sql}
---| connection: con_traffic
-
-SELECT DISTINCT reason_for_stop
-FROM ca_oakland_2020_04_01;
-```
 
 ```{sql}
 --| connection: con_traffic
