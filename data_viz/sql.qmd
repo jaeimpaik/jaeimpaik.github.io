@@ -287,39 +287,7 @@ ages_by_time |>
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-
-
-```{sql}
---| connection: con_traffic
---| max.print: -1
-
-
-SELECT reason_for_stop, COUNT(*) AS n
-FROM ca_san_diego_2020_04_01
-GROUP BY reason_for_stop
-ORDER BY n DESC;
-
-```
-
-
-```{sql}
---| connection: con_traffic
-
-SELECT reason_for_stop, COUNT(*) AS n
-FROM ca_oakland_2020_04_01
-GROUP BY reason_for_stop
-ORDER BY n DESC;
-```
-
-
-```{sql}
---| connection: con_traffic
-
-SELECT reason_for_stop, COUNT(*) AS n
-FROM ca_san_francisco_2020_04_01
-GROUP BY reason_for_stop
-ORDER BY n DESC;
-```
+From the plot above, at first glance it seems like the age distribution is not highly varied across times of day for both SD and SF.
 
 ```{r}
 DBI::dbDisconnect(con_traffic, shutdown = TRUE)
