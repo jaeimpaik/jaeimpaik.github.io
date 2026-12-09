@@ -1263,7 +1263,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>From the plot above, at first glance it seems like the age distribution is not highly varied across times of day for both SD and SF. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning is slightly higher for both SD and SF, at around 37 years old. The slight increase in avera</p>
+<p>From the plot above, at first glance it seems like the age distribution is not too highly varied across times of day for both SD and SF. The shape of the box plots across time looks similar for both cities. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning (7:01am - 11:59am) is slightly higher for both SD and SF, at around 37 years old, and the afternoon (12pm - 5pm) is also slightly higher median age than the other times of day. The slight increase in average age for these two times makes sense given the age range of people who would be driving to work/ dropping kids off in the morning, then driving back in the afternoon.</p>
+<p>The outliers are surprising for me (especially the fact that it reaches to 100 years old!). It is shocking there are people above 75 who are still driving in SD and SF. Perhaps are these mis-entered data points? It seems too old for people to be driving… I would be curious to look more into what types of arrests these outliers were for.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -2021,17 +2022,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-311"><a href="#cb14-311" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
 <span id="cb14-312"><a href="#cb14-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb14-313"><a href="#cb14-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-314"><a href="#cb14-314" aria-hidden="true" tabindex="-1"></a>From the plot above, at first glance it seems like the age distribution is not highly varied across times of day for both SD and SF. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning is slightly higher for both SD and SF, at around 37 years old. The slight increase in avera</span>
+<span id="cb14-314"><a href="#cb14-314" aria-hidden="true" tabindex="-1"></a>From the plot above, at first glance it seems like the age distribution is not too highly varied across times of day for both SD and SF. The shape of the box plots across time looks similar for both cities. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning (7:01am - 11:59am) is slightly higher for both SD and SF, at around 37 years old, and the afternoon (12pm - 5pm) is also slightly higher median age than the other times of day. The slight increase in average age for these two times makes sense given the age range of people who would be driving to work/ dropping kids off in the morning, then driving back in the afternoon.</span>
 <span id="cb14-315"><a href="#cb14-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-318"><a href="#cb14-318" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-319"><a href="#cb14-319" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-321"><a href="#cb14-321" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-316"><a href="#cb14-316" aria-hidden="true" tabindex="-1"></a>The outliers are surprising for me (especially the fact that it reaches to 100 years old!). It is shocking there are people above 75 who are still driving in SD and SF. Perhaps are these mis-entered data points? It seems too old for people to be driving... I would be curious to look more into what types of arrests these outliers were for. </span>
+<span id="cb14-317"><a href="#cb14-317" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-321"><a href="#cb14-321" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb14-322"><a href="#cb14-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-323"><a href="#cb14-323" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb14-323"><a href="#cb14-323" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-325"><a href="#cb14-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.</span>
+<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb14-327"><a href="#cb14-327" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-328"><a href="#cb14-328" aria-hidden="true" tabindex="-1"></a>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
