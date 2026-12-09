@@ -20,18 +20,13 @@ library(openintro)
 library(RMariaDB)
 ```
 
-Your task is to use at least 3 data tables to say something interesting about traffic stops (or pedestrian stops). It will take a little bit of sleuthing to figure out what you want to look at. In the end, you will present your findings in a figure or table. Some potential areas to explore include:
+Using the database which is a compilation of the Stanford Open Policing Project, published in Pierson et al. (2020), I will be focusing on cities in California, specifically the large cities of San Francisco, San Diego, Oakland, and Los Angeles (although the data for LA is more limited, hence some plots may be omitted for LA) to answer some of my reserach questions. Some questions I am curious about are below:
 
-Are there differences over time?
-Are there differences across datasets?
-Is there anything interesting about pedestrian stops versus vehicular stops? (I’m not sure how many of the datasets have much information on pedestrian stops).
-Your analysis should have the following elements:
+* Is there a time of day (eg. early morning, late evening) where there are the greatest average arrests, specifically for traffic collision and DUI checks? How does it differ across cities?
+* How does the age distribution of people arrested look like across different times of day?
+* How does the average arrests change over the time of year, and how does that differ across the three cities?
+* Do the answers to the above questions differ between type of arrest (i.e. vehicular vs pedestrian)?
 
-queries of at least three of the SQL tables
-at least 6 uses of SQL keywords other than SELECT, FROM, and LIMIT.
-at least 2 illustrative, well-labeled plots or tables
-a description of what insights can be gained from your plots and tables
-a reference / documentation of the data source (see below, make sure to include the citation!)1
 
 ```{r}
 con_traffic <- DBI::dbConnect(
@@ -49,29 +44,52 @@ con_traffic <- DBI::dbConnect(
 )
 ```
 
+## Data Exploration
 
+I wanted to first see and understand what variables exist in each data table for my three cities, and what the exact names of the variables are.
+
+This is for San Francisco:
 ```{sql}
 --| connection: con_traffic
---| output.var: "counts"
 
-SELECT COUNT(*)
-FROM ca_san_francisco_2020_04_01;
-
-```
-
-
-```{sql}
---| connection: con_traffic
---| max.print: -1
-
-SELECT subject_sex, COUNT(*) AS n
+SELECT *
 FROM ca_san_francisco_2020_04_01
-GROUP BY subject_sex
-ORDER BY n DESC;
-
+LIMIT 5;
 ```
 
-## San Francisco
+This is for San Diego:
+```{sql}
+--| connection: con_traffic
+
+SELECT *
+FROM ca_san_diego_2020_04_01
+LIMIT 5;
+```
+
+This is for Oakland:
+```{sql}
+--| connection: con_traffic
+
+SELECT *
+FROM ca_oakland_2020_04_01
+LIMIT 5;
+```
+
+And this is for Los Angeles:
+```{sql}
+--| connection: con_traffic
+
+SELECT *
+FROM ca_los_angeles_2020_04_01
+LIMIT 5;
+```
+
+
+From the above tables, it seems like the observational unit is a single stop/ pull-over by the police (whether or not the person is arrested doesn't matter because it is another variable), and the variables I am interested in, including time, date, and arrest_made are in all three city's tables, but subject_age only exists in the San Francisco and San Diego tables.
+
+## Arrests & Time of Day
+
+For this section, I am curious to answer whether there is a time of day (eg. early morning, late evening) where there are the greatest average arrests, specifically for reasons of traffic collision and DUI checks. I will begin with San Francisco only, then compare with other cities. I will first understand what the variable types are for the San Francisco table so that I won't accidentally perform numeric operations on a string variable.
 
 ```{sql}
 --| connection: con_traffic
@@ -82,7 +100,7 @@ DESCRIBE ca_san_francisco_2020_04_01;
 ```
 
 
-The code below is to categorize time of arrest into different times of day and count the average arrests during each time frame into a "stops_by_time" table.
+I can see that time is a time variable, and subject_age is integers. To answer my first question about the times of day, I would first have to categorize the times into named categories. The code below is to categorize time of arrest into different times of day and count the average arrests during each time frame into a "stops_by_time" table.
 
 The time would be categorized with these boundaries:
 
@@ -105,17 +123,49 @@ SELECT CASE
          WHEN `time` <  '12:00:00'  THEN 'Morning'
          WHEN `time` <= '17:00:00'  THEN 'Afternoon'
          WHEN `time` <= '22:00:00'  THEN 'Evening'
-         ELSE 'night'
+         ELSE 'Night'
        END AS time_of_day,
+       reason_for_stop,
        COUNT(*) AS n_stops,
        SUM(arrest_made) AS n_arrests,
        AVG(arrest_made) AS arrest_rate
 FROM ca_san_francisco_2020_04_01
 WHERE `time` IS NOT NULL
-GROUP BY time_of_day;
+  AND reason_for_stop IN ('Traffic Collision','DUI Check')
+GROUP BY time_of_day, reason_for_stop;
 ```
 
+
+Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day
+
+```{r}
+stops_by_time |>
+    ggplot(aes(x = time_of_day, y = arrest_rate, color = reason_for_stop)) +
+    geom_col() +
+    labs(
+        x = "Time of day",
+        y = "Arrest Rate",
+        color = "Arrest Reason",
+        title = "Average arrest rates for collision and DUI for given time of day in SF",
+        ) +
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+It can be seen above that early morning, between 2:00am - 7:00am
+
+Having explored the four cities above, only San Francisco and Oakland has "Traffic Violation" as a clear reason for stop, so I will be comparing the two cities.
+
+
+
+
 Similarly, the code below categorizes time of arrest into different times of day displays all ages of drivers who get arrested during each time into a "ages_by_time" table.
+
+```{sql}
+--| connection: con_traffic
+
+SELECT DISTINCT reason_for_stop
+FROM ca_san_francisco_2020_04_01;
+```
 
 ```{sql}
 --| connection: con_traffic
@@ -134,20 +184,10 @@ SELECT CASE
        subject_age
 FROM ca_san_francisco_2020_04_01
 WHERE `time` IS NOT NULL
+  AND reason_for_stop = 'Traffic Collision'
 AND subject_age IS NOT NULL;
 ```
 
-```{r}
-stops_by_time |>
-    ggplot(aes(x = time_of_day, y = arrest_rate)) +
-    geom_col() +
-    labs(
-        x = "Time of day",
-        y = "Arrest Rate",
-        title = "Average arrest rates for given time of day in SF",
-        ) +
-    theme(axis.text.x = element_text(angle = 45, hjust = 1))
-```
 
 ```{r}
 ages_by_time |>
@@ -156,7 +196,7 @@ ages_by_time |>
     labs(
         x = "Time of day",
         y = "Age of driver",
-        title = "Arrest ages for given time of day in SF",
+        title = "Arrest ages for traffic collision for given time of day in SF",
         ) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
@@ -172,6 +212,29 @@ DESCRIBE ca_san_diego_2020_04_01;
 ```
 
 
+```{sql}
+--| connection: con_traffic
+
+SELECT DISTINCT reason_for_stop
+FROM ca_san_diego_2020_04_01;
+```
+
+
+```{sql}
+--| connection: con_traffic
+
+SELECT DISTINCT reason_for_stop
+FROM ca_san_jose_2020_04_01;
+```
+
+
+```{sql}
+--| connection: con_traffic
+
+SELECT DISTINCT reason_for_stop
+FROM ca_oakland_2020_04_01;
+```
+
 ```{r}
 DBI::dbDisconnect(con_traffic, shutdown = TRUE)
 
@@ -182,3 +245,8 @@ Remember to disconnect the connection at the end of the work using an r chunk
 DBI::dbDisconnect(_____, shutdown = TRUE)
 
 ____ = name of connection
+
+
+## References
+
+Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.
