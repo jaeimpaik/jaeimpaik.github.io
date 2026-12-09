@@ -125,7 +125,7 @@ GROUP BY time_of_day, reason_for_stop;
 ```
 
 
-Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day in Oakland.
+Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day in SF.
 
 ```{r}
 stops_by_time |>
@@ -136,12 +136,12 @@ stops_by_time |>
         x = "Time of day",
         y = "Arrest Rate",
         color = "Arrest Reason",
-        title = "Average arrest rates for collision and DUI for given time of day in SF",
+        title = "Average arrest rates for traffic violation and DUI for given time of day in SF",
         ) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most arrests. Proportionately there are more arrests for traffic violations than DUI for the two times. There are a few possible reasons why I think this may be the case, a key reason being how dark it is during these two times of day. Given how minimal streetlamps there are, especially on highways, in California, and how dark the roads could get, it makes sense that early morning and night times there are more crashes because of difficulty driving in the dark. Also, given that there are usually less cars on the road during this time of day, drivers are perhaps less cautious. In terms of DUI, the proportionately large number of arrests during this time might be because people tend to drink in the evening, and get caught driving after they drink (I think less people drink and drive during the day).
+It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most arrests. Proportionately there are a lot more arrests for DUI than for moving violations the two times. I really wonder why there is such a stark difference, given that the sheer quantity of arrests for traffic violations was a lot more than DUI. There are a few possible reasons why this distribution of arrests across time might be the case, one key reason being how dark it is during these two times of day. Given how minimal streetlamps there are, especially on highways, in California, and how dark the roads could get, it makes sense that early morning and night times there are more crashes because of difficulty driving in the dark. Also, given that there are usually less cars on the road during this time of day, drivers are perhaps less cautious. In terms of DUI, the proportionately large number of arrests during this time might be because people tend to drink in the evening, and get caught driving after they drink (I think less people drink and drive during the day).
 
 All three cities above had traffic violations (or moving violations) listed as a clear reason for stop, so I will now be comparing San Francisco, Oakland, and San Diego. It will also be a comparison of the proportion of arrests at different times of day, but only for traffic violations and faceted by city.
 
@@ -218,12 +218,12 @@ stops_by_time_traffic |>
     labs(
         x = "Time of day",
         y = "Arrest Rate",
-        title = "Average arrest rates for traffic collision for given time of day in SF vs Oakland",
+        title = "Average arrest rates for traffic violation for given time of day in SF vs SD vs Oakland",
         ) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
 
-Comparing Oakland and SF, the first observation is that the arrest rate is much higher in SF in comparison to Oakland for traffic violations. 
+Comparing these three cities, the first observation is that the arrest rate is much higher in Oakland in comparison to the two other cities for traffic violations. The shape of the bar chart in SD and SF is almost identical, with traffic arrests peaking during early morning and night times. I think the reasons may be similar to what I described above, including darkness, being less cautious and driving faster... etc. Oakland is a bit different, although early morning arrests is still the highest by proportion. It seems like afternoon and evening traffic violation arrests are also common. Given the relatively higher number of arrests in Oakland, I might assume that one reasons that arrests are more distributed is because there are more police patrol on the streets.
 
 
 ## Driver Age & Time of Day
