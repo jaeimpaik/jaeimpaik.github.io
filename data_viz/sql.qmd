@@ -125,7 +125,7 @@ GROUP BY time_of_day, reason_for_stop;
 ```
 
 
-Using the organized data, I will plot a box plot that shows the proportion of traffic collision and DUI arrests during different times of day in SF.
+Using the organized data, I will plot a box plot that shows the proportion of traffic violation and DUI arrests during different times of day in SF.
 
 ```{r}
 stops_by_time |>
@@ -208,6 +208,8 @@ GROUP BY time_of_day, reason_for_stop
 
 ```
 
+Again, using the organized data I will plot a box plot faceted by city that shows the proportion of traffic violation arrests during different times of day.
+
 ```{r}
 
 stops_by_time_traffic |>
@@ -237,7 +239,8 @@ Similarly as the section above, the code below categorizes time of arrest into d
 --| output.var: "ages_by_time"
 --| max.print: -1
 
-SELECT CASE
+SELECT 'San Francisco' AS city,
+      CASE
          WHEN `time` IS NULL        THEN NULL
          WHEN `time` <  '02:00:00'  THEN 'Night'
          WHEN `time` <= '07:00:00'  THEN 'Early morning'
@@ -253,7 +256,8 @@ AND subject_age IS NOT NULL
 
 UNION ALL
 
-SELECT CASE
+SELECT 'San Diego' AS city,
+      CASE
          WHEN `time` IS NULL        THEN NULL
          WHEN `time` <  '02:00:00'  THEN 'Night'
          WHEN `time` <= '07:00:00'  THEN 'Early morning'
@@ -268,18 +272,21 @@ WHERE `time` IS NOT NULL
 AND subject_age IS NOT NULL;
 ```
 
+Then I will make a boxplot using the organized data.
 
 ```{r}
 ages_by_time |>
     ggplot(aes(x = time_of_day, y = subject_age)) +
     geom_boxplot() +
+    facet_wrap(~ city) +
     labs(
         x = "Time of day",
         y = "Age of driver",
-        title = "Arrest ages for traffic collision for given time of day in SF",
+        title = "Driver ages for given time of day in SD & SF",
         ) +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 ```
+
 
 
 ```{sql}
