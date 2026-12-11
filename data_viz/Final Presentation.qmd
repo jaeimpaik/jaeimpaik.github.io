@@ -1,13 +1,12 @@
 ---
 title: "Simulations & Blackjack"
 author: "Jaeim Paik"
-subtitle: "Dec 10 2026"
+subtitle: "Dec 11 2026"
 format:
   revealjs:
     scrollable: true
     slide-number: true
     show-slide-number: all
-    embed-resources: true
     include-in-header:
       text: |
         <style>
