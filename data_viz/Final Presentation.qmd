@@ -8,26 +8,288 @@ format:
     slide-number: true
     show-slide-number: all
     embed-resources: true
+    include-in-header:
+      text: |
+        <style>
+        .reveal figcaption, .reveal p.caption {
+          text-align: center !important;
+        }
+        </style>
 execute:
   echo: true
   warning: false
   message: false
 ---
 
+```{r}
+#| include: false
+library(tidyverse)
+library(openintro)
+library(dplyr)
+library(purrr)
+```
+
+
 ## Agenda
-    1. Motivations
-    2. Background & RQ
-    3. Building the simulation
-    4. Findings & Future Exploration
+1. Motivations & RQ
+2. Preparing the simulation
+3. Building the simulation
+4. Findings & Future Exploration
 
-## Motivations
-    adjfkl adsfakjdfhlkadsh fasdf asd
+# Motivations & RQ
+
+## Blackjack
+::: {.columns}
+::: {.column width="50%"}
+![A blackjack table](blackjack.jpg){width="100%"}
+:::
+
+::: {.column width="50%"}
+**Basic rules of Blackjack**
+
+::: {style="font-size: 70%;"}
+- Players & dealer dealt cards one by one
+- Get closer than the dealer to a card sum of 21
+- Go over 21 and you "bust"
+:::
+:::
+:::
+
+## Research Question
+
+After 100 rounds of simplified Blackjack, which player threshold (12-20) leaves the player with the most money on average, and how much do outcomes vary per threshold?
+
+<br>
+
+In the simplified Blackjack, does a "house edge" really exist?
+
+# Preparing the simulation
+
+## Simplified Rules {.smaller}
+
+| Condition | Real Blackjack     | The simulation         |
+|-------------|--------------------|------------------------|
+| **Decks**   | Finite deck        | [Infinite deck (draw *with* replacement)]{style="color: blue;"} |
+| **Ace**     | 1 or 11            | Always 1 |
+| **Bet**     | Player decides     | Fixed $10 |
+| **Hitting** | Player decides     | [Hit until total reaches minimum X or more. "X" is the player threshold (between 12-20)]{style="color: blue;"} |
+| **Dealer**  | Deals until 17+    | Deals until 17+ (dealer threshold fixed at 17) |
+| **Bankroll** | Player decides    | All games start with $1000 bankroll |  
+| **Player Strategy** | Hit, stay, double down, split... | Only hit or stay |
+
+: {.striped .hover}
 
 
+## Possible outcomes
 
-## Motivations
-ok here is the link to my live website page:
+| Result            | Possible scenarios                                        |
+|-------------------|--------------------------------------------------------|
+| Player wins   | Dealer busts, or player's total is higher (no busts)   |
+| Dealer wins   | Player busts, or dealer's total is higher (no busts)   |
+| Tie (Push)    | Both have the same total (no busts)                    |
 
-here is the link to the website page that details the project instructions:
+: {tbl-colwidths="[25,75]"}
+: {.striped .hover}
 
-and here are the pieces of feedback that i dont really understand:
+# Building the simulation
+
+## Build a card deck
+
+```{r}
+set.seed(47)
+
+#Building a deck that has the right ratio of cards
+deck <- c(1,2,3,4,5,6,7,8,9,10,10,10,10)
+
+#Function that deals one card
+deal <- function() {
+  sample(deck, size = 1, replace = TRUE)
+}
+
+#Function that computes hand total
+hand_sum <- function(hand) {
+  sum(hand)
+}
+```
+
+## Play a full hand
+
+Build a function that plays one hand (player & dealer) and returns hand result (win, lose, tie)
+
+```{r}
+set.seed(47)
+
+# player threshold 12-20, dealer threshold 17
+play_round <- function(player_threshold, dealer_threshold = 17) {
+  if (player_threshold < 12 | player_threshold > 20) {
+  stop("The player threshold must be between 12-20")
+}
+
+# deal player hand
+  player_hand <- c() 
+  while (hand_sum(player_hand) < player_threshold) {
+  player_hand <- c(player_hand,deal())
+}
+
+# check if player bust
+if (hand_sum(player_hand) > 21) { 
+  return("lose")
+}
+
+# deal dealer hand
+dealer_hand <- c() 
+  while (hand_sum(dealer_hand) < dealer_threshold) {
+  dealer_hand <- c(dealer_hand,deal())
+}
+
+# check if dealer bust
+if (hand_sum(dealer_hand) > 21) { 
+  return("win")
+}
+
+# check final results
+case_when(
+      hand_sum(player_hand) > hand_sum(dealer_hand) ~ "win",
+      hand_sum(player_hand) < hand_sum(dealer_hand) ~ "lose",
+      hand_sum(player_hand) == hand_sum(dealer_hand) ~ "tie")
+}
+```
+
+## Calculate bankroll
+Build a function that plays 100 hands at a *fixed* player threshold and outputs final bankroll
+
+```{r}
+set.seed(47)
+
+play_full_game <- function(player_threshold, dealer_threshold = 17, bankroll = 1000, bet = 10, rounds = 100) {
+  
+  #play 100 rounds with FIXED player threshold
+  results <- map_chr(1:rounds, ~ play_round(player_threshold, dealer_threshold))
+
+  #determine what the round result was, and +, -, or don't change bankroll
+  change <- case_when(
+    results == "win"  ~ bet,
+    results == "lose" ~ -bet,
+    results == "tie"  ~ 0
+    )
+
+  # add up all the changes and create a final bankroll
+  bankroll <- bankroll + sum(change)
+  
+  return(bankroll)
+  }
+```
+
+## Replicate game 100 times 
+One play (= 100 hands) only gives us a *single* bankroll. Replicate the game another 100 times.
+
+```{r}
+set.seed(47)
+
+replicate_game <- function(player_threshold, num_reps = 100){
+  finals <- replicate(num_reps, play_full_game(player_threshold))
+  
+  tibble(
+  threshold = player_threshold,
+  final_bankroll = finals,
+  mean_final = mean(finals)
+)
+}
+```
+
+## Map game for each threshold
+Map the play_full_game() function over the different player thresholds (12-20)
+
+```{r}
+final_results <- map(.x = c(12:20), .f = replicate_game) |>
+  list_rbind()
+
+print(final_results)
+```
+
+# Findings & Future Exploration
+
+## Mean final bankrolls
+
+::: {.panel-tabset}
+
+### Plot
+```{r}
+#| label: line-plot
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5
+final_results |>
+  ggplot(aes(x = threshold, y = mean_final)) +
+  geom_point() +
+  geom_line() +
+  scale_x_continuous(breaks = 12:20) +
+  geom_hline(yintercept = 1000, linetype = "dashed") +
+  labs(
+    x = "Player threshold",
+    y = "Mean final bankroll ($)",
+    title = "Mean final bankroll by player threshold",
+    subtitle = "Dealer threshold 17, $10 bet, 100 hands per game",
+    caption = "Dashed line: $1000 start"
+  )
+```
+
+### Code
+```{r}
+#| ref-label: line-plot
+#| echo: true
+#| eval: false
+```
+
+:::
+
+## Final bankroll distributions
+
+::: {.panel-tabset}
+
+### Plot
+```{r}
+#| label: box-plot
+#| echo: false
+#| fig-width: 9
+#| fig-height: 5
+
+final_results |>
+  ggplot(aes(x = threshold, y = final_bankroll)) +
+  geom_boxplot(aes(group = threshold)) +
+  geom_line(aes(y = mean_final), color = "red") +
+  geom_point(aes(y = mean_final), color = "red") +
+  scale_x_continuous(breaks = 12:20) +
+  geom_hline(yintercept = 1000, linetype = "dashed") +
+  labs(
+    x = "Player threshold",
+    y = "Final bankroll ($)",
+    title = "Distribution of final bankroll by player threshold",
+    subtitle = "Dealer threshold 17, $10 bet, 100 hands per game",
+    caption = "Red line: mean bankroll / Dashed line: $1000 start"
+  )
+```
+
+### Code
+```{r}
+#| ref-label: box-plot
+#| echo: true
+#| eval: false
+```
+
+:::
+
+## Future alterations
+We can make the simulation more complicated and ecologically valid by:
+
+- Reflecting how Ace could act as 1 or 11
+- Varying the dealer threshold (soft / hard 17)
+- Varying starting bankroll
+- Varying quantity of bet
+
+::: {.callout-tip}
+## Takeaway
+House edge does exist, and you should be a smart gambler!
+:::
+
+# Thank you

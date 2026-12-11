@@ -19,8 +19,8 @@ This simulation aims to replicate a simple game of Blackjack and see whether pla
 
 Since the actual game of Blackjack is much more complicated (including the element of choice to hit or stay, doubling down, splitting, how much you bet... etc), we are going to simplify the rules of the game for the purposes of the simulation:
 
-* In a real Blackjack game, the dealer does not shuffle the deck after each play. For simplicity, the dealer for our simulation will draw *with replacement* from an infinite deck of cards, so that we do not have to consider changing number of cards.
-* While usually the Ace in the deck changes value depending on what is useful in the given hand, this simulation will always cound Ace as 1. The other number and face cards will have the normal Blackjack values.
+* In a real Blackjack game, the dealer has a finite deck of cards, so after every hand the odds of pulling a certain card changes (eg. after dealing a King, there is one fewer King in the deck and the odds of pulling a Kind for the next hand changes). For simplicity, the dealer for our simulation will draw *with replacement* from an infinite deck of cards, so that we do not have to consider changing number of cards and odds for each hand.
+* While usually the Ace in the deck changes value depending on what is useful in the given hand, this simulation will always count Ace as 1. The other number and face cards will have the normal Blackjack values.
 * The player will be using the simplest player strategy of “hit until your total reaches minimum X or more, then stand.”
 * What will vary is the value of "X" for the player (= player threshold). The value of "X" will be variable between 12-20. Playing until 12 would be a much safer player strategy and playing until 20 would be a much more risky player strategy.
 * Since the dealer deals as well, they will also have a value by which they will stop hitting (= dealer threshold). For simplicity, the dealer threshold will be fixed at 17 (i.e. dealer always stops hitting as soon as they get 17 or more)
@@ -33,7 +33,8 @@ Since the actual game of Blackjack is much more complicated (including the eleme
   * Every player will start with $1000 bankroll
   * The player's bankroll after a hand is the old bankroll plus or minus the bet.
 
-**The ultimate question we would like to answer with this simulation is:** After 1000 rounds of playing our simple version of Blackjack, which specific player threshold (between 12-20) avoids a loss and results in the most money?
+**The ultimate question we would like to answer with this simulation is:** After 100 rounds of our simplified Blackjack, which player threshold (12-20) leaves the player with the most money on average, and how much do outcomes vary per threshold? Also, does a "house edge" really exist?
+
 
 ```{r}
 library(tidyverse)
@@ -49,7 +50,7 @@ In order to make the simulation, we would first have to create functions that pe
 * A function that deals one card with replacement (values 2-9, face cards as 10, ace as 1) from an infinite deck with the correct proportion of cards like a normal 52 card poker deck.
 * A function that computes a hand total, regardless of who's hand it is.
 * A function that plays one full hand and returns win, lose, or push.
-* Write a function that plays N hands with a bankroll and returns the final money.
+* A function that plays N hands with a bankroll and returns the final money.
 * Map this function 100 times and vary the player threshold at a time. (For further studies, other variables can be varied such as dealer threshold, bet amount, starting bankroll... etc)
 
 We will make the first two functions first, which will later be used in more complicated functions.
@@ -123,7 +124,7 @@ case_when(
 
 ### Calculating the bet & bankroll
 
-With the function to play one Blackjack round now made above, we should now write a function that plays N hands with a bankroll and returns the final money earned/ lost. The player can keep betting at a negative balance, meaning they can end with a loss of money food.
+With the function to play one Blackjack round now made above, we should now write a function that plays N hands with a bankroll and returns the final money earned/ lost. The player can keep betting at a negative balance, meaning they can end with a loss of money too.
 
 1. The player starts with \$1000 in the bankroll. If they win we + \$bet to the bankroll, if they lose we -\$ bet to the bankroll, and if they push (tie) the bankroll does not change.
 
@@ -134,19 +135,21 @@ With the function to play one Blackjack round now made above, we should now writ
 set.seed(47)
 
 play_full_game <- function(player_threshold, dealer_threshold = 17, bankroll = 1000, bet = 10, rounds = 100) {
-  #play 1000 rounds with FIXED player threshold
-
-  for (i in seq_len(rounds)) {
-  result <- play_round(player_threshold, dealer_threshold)
+  
+  #play 100 rounds with FIXED player threshold
+  results <- map_chr(1:rounds, ~ play_round(player_threshold, dealer_threshold))
 
   #determine what the round result was, and +, -, or don't change bankroll
   change <- case_when(
-    result == "win"  ~ bet,
-    result == "lose" ~ -bet,
-    result == "tie"  ~ 0
+    results == "win"  ~ bet,
+    results == "lose" ~ -bet,
+    results == "tie"  ~ 0
     )
-  bankroll <- bankroll + change
-  }
+
+  # add up all the changes and create a final bankroll
+
+  bankroll <- bankroll + sum(change)
+  
   return(bankroll)
   }
 ```
@@ -154,7 +157,7 @@ play_full_game <- function(player_threshold, dealer_threshold = 17, bankroll = 1
 ### Mapping to see which player strategy is better
 Now, since playing Blackjack 100 times and calculating the final bankrolll only give us one final bankroll number, to get a less noisy sample, we can repeat this full 100 play 100 more times.
 
-Then, using map_dbl(), we will make the replicate_game() cycle through different player thresholds (i.e. trying player thresholds between 12-20), and see how much money each player threshold choice results in. Since our ultimate question is to understand what type of player (safer or more riskier player) earns more in the long run, mapping the replicate_game() function through each player threshold will allow us to compare across player type.
+Then, using map(), we will make the replicate_game() cycle through different player thresholds (i.e. trying player thresholds between 12-20), and see how much money each player threshold choice results in. Since our ultimate question is to understand what type of player (safer or more riskier player) earns more in the long run, mapping the replicate_game() function through each player threshold will allow us to compare across player type.
 
 ```{r}
 # Replicate the 100 games another 100 times
@@ -165,6 +168,7 @@ replicate_game <- function(player_threshold, num_reps = 100){
   
   tibble(
   threshold = player_threshold,
+  final_bankroll = finals,
   mean_final = mean(finals)
 )
 }
@@ -177,7 +181,7 @@ final_results <- map(.x = c(12:20), .f = replicate_game) |>
 
 ### Visualizing the simulation
 
-Now, we can take the dataframe of final_results and plot it on a boxplot to see the distribution of final bankrolls across different player thresholds.
+Now, we can take the dataframe of final_results and plot it on a line plot to see the distribution of final bankrolls across different player thresholds.
 
 ```{r}
 # Line plot of final_results
@@ -191,14 +195,35 @@ final_results|>
     x = "Player threshold",
     y = "Mean final bankroll ($)",
     title = "Mean final bankroll by player threshold",
-    subtitle = "Dealer threshold 17, $10 bet, 100 hands per game"
+    subtitle = "Dealer threshold 17, $10 bet, 100 hands per game",
+    caption = "Dashed line: $1000 start"
 )
+```
+
+```{r}
+# Box plot of final_results
+
+final_results |>
+  ggplot(aes(x = threshold, y = final_bankroll)) +
+  geom_boxplot(aes(group = threshold)) +
+  geom_line(aes(y = mean_final), color = "red") +
+  geom_point(aes(y = mean_final), color = "red") +
+  scale_x_continuous(breaks = 12:20) +
+  geom_hline(yintercept = 1000, linetype = "dashed") +
+  labs(
+    x = "Player threshold",
+    y = "Final bankroll ($)",
+    title = "Distribution of final bankroll by player threshold",
+    subtitle = "Dealer threshold 17, $10 bet, 100 hands per game",
+    caption = "Red line: mean bankroll / Dashed line: $1000 start"
+  )
+
 ```
 
 We stated earlier that a player strategy with a lower player threshold (~ below 17) is a safer player and a player strategy with a higher player threshold (~ above 17) is a more riskier player.
 
-The dotted line at $1000 is the starting bankroll for players. It is seen that regardless of player threshold, all players lose after playing a lot of rounds of Blackjack, which makes sense becuase of the house edge, which is the idea that the dealer has a slightly better chance of winning if a player uses a basic strategy (which is what our model does). This house edge would show more clearly when there is a much higher number of rounds.
+The dotted line at $1000 is the starting bankroll for players. It is seen that regardless of player threshold, all players lose after playing a lot of rounds of Blackjack, which makes sense because of the house edge, which is the idea that the dealer has a slightly better chance of winning if a player uses a basic strategy (which is what our model does). This house edge would show more clearly when there is a much higher number of rounds.
 
-It can be seen from the lineplot that up to around a player threshold of 16, the meal final bankroll ranges between 900-950, with minimal variation, but the final bankroll drops significantly after a player threshold of 17. This is probably because the riskier player is more likely to bust (go over 21) and simply lose the game, whereas the safer players will at least have a chance at beating the dealer by not busting in the first place.
+It can be seen from the lineplot that up to around a player threshold of 16, the mean final bankroll ranges between 900-950, with minimal variation, but the final bankroll drops significantly after a player threshold of 17. This is probably because the riskier player is more likely to bust (go over 21) and simply lose the game, whereas the safer players will at least have a chance at beating the dealer by not busting in the first place.
 
 Although this is not exactly the same as a game of real Blackjack (especially given that the Ace is treated as 1, not both 1 and 11) and the player strategy is basic, it can still be seen that safer or moderately safer players will make more than riskier players in the long run. 
