@@ -1,1 +1,10 @@
 /* css styles */
+
+main li {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: 0.94em;
+}
+
+main li li {
+  font-size: 1em;
+}

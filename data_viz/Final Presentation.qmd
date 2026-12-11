@@ -26,3 +26,8 @@ execute:
 
 
 ## Motivations
+ok here is the link to my live website page:
+
+here is the link to the website page that details the project instructions:
+
+and here are the pieces of feedback that i dont really understand:
