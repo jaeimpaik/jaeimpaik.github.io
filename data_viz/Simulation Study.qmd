@@ -21,7 +21,7 @@ Since the actual game of Blackjack is much more complicated (including the eleme
 
 * In a real Blackjack game, the dealer does not shuffle the deck after each play. For simplicity, the dealer for our simulation will draw *with replacement* from an infinite deck of cards, so that we do not have to consider changing number of cards.
 * While usually the Ace in the deck changes value depending on what is useful in the given hand, this simulation will always cound Ace as 1. The other number and face cards will have the normal Blackjack values.
-* The player will be using the simplest player strategy of “hit until your total reaches minimum X or more, then stand.” ()
+* The player will be using the simplest player strategy of “hit until your total reaches minimum X or more, then stand.”
 * What will vary is the value of "X" for the player (= player threshold). The value of "X" will be variable between 12-20. Playing until 12 would be a much safer player strategy and playing until 20 would be a much more risky player strategy.
 * Since the dealer deals as well, they will also have a value by which they will stop hitting (= dealer threshold). For simplicity, the dealer threshold will be fixed at 17 (i.e. dealer always stops hitting as soon as they get 17 or more)
 * There could be three results after a single game of Blackjack.
