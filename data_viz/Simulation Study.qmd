@@ -184,7 +184,7 @@ final_results <- map(.x = c(12:20), .f = replicate_game) |>
 Now, we can take the dataframe of final_results and plot it on a line plot to see the distribution of final bankrolls across different player thresholds.
 
 ```{r}
-#| fig-alt: "Line plot showing the mean final bankroll by player threshold, with the mean final bankroll decreasing as the player threshold increases"
+#|fig-alt: "Line plot showing the mean final bankroll by player threshold, with the mean final bankroll decreasing as the player threshold increases"
 
 # Line plot of final_results
 final_results|>
@@ -203,7 +203,7 @@ final_results|>
 ```
 
 ```{r}
-#| fig-alt: "Box plot showing the distribution of final bankroll by player threshold, with the mean final bankroll decreasing as the player threshold increases"
+#|fig-alt: "Box plot showing the distribution of final bankroll by player threshold, with the mean final bankroll decreasing as the player threshold increases"
 # Box plot of final_results
 
 final_results |>

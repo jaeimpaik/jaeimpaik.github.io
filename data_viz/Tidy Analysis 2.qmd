@@ -44,7 +44,7 @@ tourism <- tourism|>
 ```
 
 ```{r}
-#| fig-alt: "bar plot of number of annual trip visits per visit type (business vs holiday) to Australia"
+#|fig-alt: "bar plot of number of annual trip visits per visit type (business vs holiday) to Australia"
 #Bar plot of number of visits per visit type annually
 
 ggplot(tourism, aes(x = year,y = trips, color = purpose)) +

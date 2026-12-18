@@ -124,7 +124,7 @@ A few caveats to the visualization are that each movie had multiple genre catego
 In addition to understanding the most common genres of movies on Netflix, I am also interested in exploring the maturity ratings of these movies because Netflix is a platform that offers a wide range of content for different age groups. The maturity rating is a classification that indicates the suitability of the movie for different audiences, ranging from "Not Rated" (NR) and "Unrated" (UR) to ratings like "TV-Y" for young children and "TV-MA" for mature audiences only.
 
 ```{r}
-#| fig-alt: "Bar chart showing what Netflix movie maturity ratings are common, with Mature Audience Only (TV-MA) being the most popular, followed by Parents Strongly Cautioned (TV-14) and Restricted (R)"
+#|fig-alt: "Bar chart showing what Netflix movie maturity ratings are common, with Mature Audience Only (TV-MA) being the most popular, followed by Parents Strongly Cautioned (TV-14) and Restricted (R)"
 #Create bar chart showing what maturity ratings are common
 netflix_movies|>
     ggplot(aes(x = rating)) +
@@ -144,7 +144,7 @@ It is clear from the bar chart that there is a larger number of movies that have
 
 
 ```{r}
-#| fig-alt: "Heat map showing what Netflix movie maturity ratings are common for what genre, with Comedy being the most popular genre for Mature Audience Only (TV-MA) and Documentaries being the most popular genre for Parents Strongly Cautioned (TV-14)"
+#|fig-alt: "Heat map showing what Netflix movie maturity ratings are common for what genre, with Comedy being the most popular genre for Mature Audience Only (TV-MA) and Documentaries being the most popular genre for Parents Strongly Cautioned (TV-14)"
 #Create heatmap showing what maturity ratings are common for what genre
 
 netflix_movies |>

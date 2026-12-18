@@ -58,7 +58,7 @@ olympics_ski <- olympics_ski |>
 ```
 
 ```{r}
-#| fig-alt: "Bar chart of proportion of medal vs non-medal events for Olympic Ski Sports" 
+#|fig-alt: "Bar chart of proportion of medal vs non-medal events for Olympic Ski Sports" 
 # segmented bar chart
 ggplot(olympics_ski, aes(x = discipline_name, fill = medal)) +
   geom_bar(position = "fill") +
@@ -81,7 +81,7 @@ olympics <- olympics |>
 ```
 
 ```{r}
-#| fig-alt: "Scatter plot of duration of each game for each Olympic sport"
+#|fig-alt: "Scatter plot of duration of each game for each Olympic sport"
 # scatter plot
 ggplot(olympics, aes(x = discipline_name, y = duration)) +
   geom_point() +
