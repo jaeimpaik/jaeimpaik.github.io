@@ -129,6 +129,7 @@ Using the organized data, I will plot a bar chart that shows the proportion of t
 
 
 ```{r}
+#| fig-alt: "Bar chart showing the average arrest rates for traffic violations and DUI checks for given time of day in SF, with DUI checks having a higher arrest rate than traffic violations at every time of day"
 stops_by_time |>
     mutate(time_of_day = factor(time_of_day, levels = c("Early morning", "Morning", "Afternoon", "Evening", "Night"))) |>
     ggplot(aes(x = time_of_day, y = arrest_rate, fill = reason_for_stop)) +
@@ -215,6 +216,7 @@ GROUP BY time_of_day, reason_for_stop
 Again, using the organized data I will plot a bar chart faceted by city that shows the proportion of traffic violation arrests during different times of day.
 
 ```{r}
+#| fig-alt: "Bar chart showing the average arrest rates for traffic violations for given time of day in SF vs SD vs Oakland, with Oakland having a much higher arrest rate than the other two cities"
 
 stops_by_time_traffic |>
     mutate(time_of_day = factor(time_of_day, levels = c("Early morning", "Morning", "Afternoon", "Evening", "Night"))) |>
@@ -278,6 +280,7 @@ AND subject_age IS NOT NULL;
 Then I will make a boxplot using the organized data.
 
 ```{r}
+#| fig-alt: "Box plot showing the average ages of drivers for given time of day in SD vs SF, with the median age being slightly higher in the morning and afternoon than other times of day"
 ages_by_time |>
     mutate(time_of_day = factor(time_of_day, levels = c("Early morning", "Morning", "Afternoon", "Evening", "Night"))) |>
     ggplot(aes(x = time_of_day, y = subject_age)) +
