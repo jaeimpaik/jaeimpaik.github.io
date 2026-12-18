@@ -1,6 +1,6 @@
 ---
 title: "SQL"
-subtitle: "DS002 Project 5"
+subtitle: "Learning SQL for data analysis and visualization"
 author: "Jamie Paik"
 format:
   html:

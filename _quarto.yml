@@ -24,7 +24,7 @@ website:
            href: data_viz/Data Ethics.qmd
          - text: SQL Analysis
            href: data_viz/sql.qmd
-         - text: Final Presentation
+         - text: Blackjack Simulation Presentation
            href: data_viz/Final Presentation.qmd
 
 format:

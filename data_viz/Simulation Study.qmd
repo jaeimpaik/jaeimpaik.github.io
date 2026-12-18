@@ -1,6 +1,6 @@
 ---
 title: "Blackjack Simulation Study"
-subtitle: "DS002 Project 3"
+subtitle: "Learning to simulate and analyze a blackjack game using R"
 author: "Jamie Paik"
 format:
   html:

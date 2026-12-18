@@ -1,7 +1,6 @@
 ---
 title: "Olympics 2026"
-description: |
-  Analysis of 2026 Olympics data from TidyTuesday
+subtitle: "Analyzing the 2026 Winter Olympics in Milan-Cortina, Italy"
 author: Jamie Paik
 date: September 28, 2026
 format: 

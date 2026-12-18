@@ -1,6 +1,6 @@
 ---
 title: "Netflix String Analysis"
-subtitle: "DS002 Project 2"
+subtitle: "Learning to clean and analyze data using string manipulation"
 author: "Jamie Paik"
 format:
   html:
