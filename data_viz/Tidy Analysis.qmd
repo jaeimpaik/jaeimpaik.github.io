@@ -21,6 +21,8 @@ library(tidyverse)
 library(openintro)
 ```
 
+## Introduction
+
 This TidyTuesday dataset is about the 2026 Winter Olympics in Milan-Cortina, Italy. The dataset contains detailed information about all 1,866 Olympic events, including both competition and training sessions across various winter sport disciplines.
 
 The data frame combines data from three sources:
@@ -28,17 +30,19 @@ Olympics.com - Official detailed daily schedule (events, times, venues)
 Wikipedia - Competition schedule overview table
 Kaggle - Venue information dataset
 
-Credits for data source:
-[Github Link](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-02-10/readme.md)
+## Olympic Ski Sports
 
-@chendaniely, Daniel Chen, curated the dataset
+From this data source, I am specifically interested in exploring the two questions below:
 
+* For Olympic Ski Sports, is there a difference in the proportion of medal vs non-medal events?
+* What is the duration of each game for each Olympic sport?
 
 ```{r}
 #| echo: false
 dataset_url = "https://raw.githubusercontent.com/chendaniely/olympics-2026/refs/heads/main/data/final/olympics/olympics_events.csv"
 olympics <- read_csv(dataset_url) #reading csv data into Positron
 ```
+
 
 ```{r}
 olympics_ski <- olympics |>
@@ -61,7 +65,8 @@ ggplot(olympics_ski, aes(x = discipline_name, fill = medal)) +
   labs(
     x = "Type of Ski Sport",
     y = "Proportion of Medal Events",
-    title = "Proportion of Medal Events for Olympic Ski Sports"
+    title = "Proportion of Medal Events for Olympic Ski Sports",
+    fill = "Medal"
 )
 ```
 
@@ -83,9 +88,22 @@ ggplot(olympics, aes(x = discipline_name, y = duration)) +
   labs(
     x = "Olympic Sport",
     y = "Duration of Game (mins)",
-    title = "Duration of each game for each olympic sport") +
+    title = "Duration of each game for each Olympic sport") +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ```
 
 The scatterplot illustrates the duration of each game (in minutes) for each 2026 Winter Olympic sport. Figure skating seems to have games with the longest game time at maximum 250 minutes (around 3 hours) and sports that are strictly judged by speed and time, such as Cross-Country Skiing, Speed Skating, or Short Track Speed Skating have the shortest games.
+
+## References
+
+
+Credits for data source:
+[Github Link](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-02-10/readme.md)
+
+@chendaniely, Daniel Chen, curated the dataset.
+Raw data came from the three sources below:
+Olympics.com - Official detailed daily schedule (events, times, venues)
+Wikipedia - Competition schedule overview table
+Kaggle - Venue information dataset
+
