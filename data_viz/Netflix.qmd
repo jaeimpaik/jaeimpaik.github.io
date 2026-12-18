@@ -100,7 +100,7 @@ netflix_titles <- netflix_titles |>
 In order to answer the first question, I will create a bar chart to show the most common movie genres on Netflix since 2019, ordered by popularity. The second question will be answered with a bar chart and heatmap to show the distribution of maturity ratings for each genre. 
 
 ```{r}
-#| fig-alt: "Bar chart showing what Netflix movie genres are common, with Comedy being the most popular, followed by Documentaries and Action & Adventure"
+#|fig-alt: "Bar chart showing what Netflix movie genres are common, with Comedy being the most popular, followed by Documentaries and Action & Adventure"
 
 #Create bar chart showing what movie genres are common
 netflix_movies|>
