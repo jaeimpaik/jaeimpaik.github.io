@@ -172,7 +172,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../data_viz/Final Presentation.html">
- <span class="dropdown-text">Final Presentation</span></a>
+ <span class="dropdown-text">Blackjack Simulation Presentation</span></a>
   </li>  
     </ul>
   </li>
@@ -258,7 +258,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="Tidy-Analysis-2_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="Tidy-Analysis-2_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" alt="bar plot of number of annual trip visits per visit type (business vs holiday) to Australia" width="672"></p>
 </figure>
 </div>
 </div>
@@ -768,22 +768,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="co">#Bar plot of number of visits per visit type annually</span></span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tourism, <span class="fu">aes</span>(<span class="at">x =</span> year,<span class="at">y =</span> trips, <span class="at">color =</span> purpose)) <span class="sc">+</span></span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Year"</span>,</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">"Number of overnight trips (thousands)"</span>,</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="at">color =</span> <span class="st">"Purpose"</span>,</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">"Tourist visits to Australia"</span>,</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>The bar plot illustrates the number of overnight visits people made to Australia each year, categorized by the type of trip being either a business or holiday. </span>
-<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>The significant drop in total number of overnight trips in 2020 and 2021 is most probably due to COVID 19 travel regulations, and it is seen that as countries recovered from the pandemic, boarders opened up and travel increased significantly in 2022.</span>
-<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>Overall, the majority of visits to Australia seem to be for holiday, although there was also a growing number of business trips between 2014-2019. Australia also has a working holiday visa which allows foreigners to work for up to a year, which might be adding to the business category (although it is unclear if a "working holiday" visa is classified as business or holiday).</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-alt: "bar plot of number of annual trip visits per visit type (business vs holiday) to Australia"</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="co">#Bar plot of number of visits per visit type annually</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tourism, <span class="fu">aes</span>(<span class="at">x =</span> year,<span class="at">y =</span> trips, <span class="at">color =</span> purpose)) <span class="sc">+</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="fu">labs</span>(</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a><span class="at">y =</span> <span class="st">"Number of overnight trips (thousands)"</span>,</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a><span class="at">color =</span> <span class="st">"Purpose"</span>,</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="at">title =</span> <span class="st">"Tourist visits to Australia"</span>,</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>The bar plot illustrates the number of overnight visits people made to Australia each year, categorized by the type of trip being either a business or holiday. </span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>The significant drop in total number of overnight trips in 2020 and 2021 is most probably due to COVID 19 travel regulations, and it is seen that as countries recovered from the pandemic, boarders opened up and travel increased significantly in 2022.</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>Overall, the majority of visits to Australia seem to be for holiday, although there was also a growing number of business trips between 2014-2019. Australia also has a working holiday visa which allows foreigners to work for up to a year, which might be adding to the business category (although it is unclear if a "working holiday" visa is classified as business or holiday).</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
