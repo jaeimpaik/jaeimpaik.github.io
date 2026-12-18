@@ -1089,18 +1089,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Using the organized data, I will plot a box plot that shows the proportion of traffic violation and DUI arrests during different times of day in SF.</p>
+<p>Using the organized data, I will plot a bar chart that shows the proportion of traffic violation and DUI arrests in different times of day in SF.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>stops_by_time <span class="sc">|&gt;</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">time_of_day =</span> <span class="fu">factor</span>(time_of_day, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Early morning"</span>, <span class="st">"Morning"</span>, <span class="st">"Afternoon"</span>, <span class="st">"Evening"</span>, <span class="st">"Night"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> arrest_rate, <span class="at">color =</span> reason_for_stop)) <span class="sc">+</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> arrest_rate, <span class="at">fill =</span> reason_for_stop)) <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Time of day"</span>,</span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Arrest Rate"</span>,</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Arrest Reason"</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">fill =</span> <span class="st">"Reason for stop"</span>,</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average arrest rates for traffic violations and DUI for given time of day in SF"</span>,</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1113,7 +1113,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most arrests. Proportionately there are a lot more arrests for DUI than for moving violations the two times. I really wonder why there is such a stark difference, given that the sheer quantity of arrests for traffic violations was a lot more than DUI. There are a few possible reasons why this distribution of arrests across time might be the case, one key reason being how dark it is during these two times of day. Given how minimal streetlamps there are, especially on highways in California, and how dark the roads could get, it makes sense that early morning and night times there are more crashes because of difficulty driving in the dark. Also, given that there are usually less cars on the road during this time of day, drivers are perhaps less cautious. In terms of DUI, the proportionately large number of arrests during this time might be because people tend to drink in the evening, and get caught driving after they drink (I think less people drink and drive during the day).</p>
+<p>The bar chart above shows the arrest rate, meaning the share of stops that ended in an arrest, for moving violations and DUI checks at different times of day in San Francisco. Early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where the arrest rates are the highest. DUI arrests have a much higher arrest rate than for moving violations at every time of day. About 19% of early morning DUI checks ended in an arrest, compared to about 8% in the morning, while moving violations never exceeded about 2%.</p>
+<p>This plot only shows the proportion of stops that led to an arrest. It does not show how many stops happened, and it can’t tell us why the rates differ. To understand these proportions better, I would want to know more, such as how many drivers are on the road at each time of day and how many stops police make in each time period.</p>
 <p>All three cities above had traffic violations (or moving violations) listed as a clear reason for stop, so I will now be comparing San Francisco, Oakland, and San Diego. It will also be a comparison of the proportion of arrests at different times of day, but only for traffic violations and faceted by city.</p>
 <div class="cell" data-output.var="stops_by_time_traffic">
 <details class="code-fold">
@@ -1177,7 +1178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>Again, using the organized data I will plot a box plot faceted by city that shows the proportion of traffic violation arrests during different times of day.</p>
+<p>Again, using the organized data I will plot a bar chart faceted by city that shows the proportion of traffic violation arrests during different times of day.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1201,7 +1202,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<p>Comparing these three cities, the first observation is that the arrest rate is much higher in Oakland in comparison to the two other cities for traffic violations. The shape of the bar chart in SD and SF is almost identical, with traffic arrests peaking during early morning and night times. I think the reasons may be similar to what I described above, including darkness, being less cautious and driving faster… etc. Oakland is a bit different, although early morning arrests is still the highest by proportion. It seems like afternoon and evening traffic violation arrests are also common. Given the relatively higher number of arrests in Oakland, I might assume that one reasons that arrests are more distributed is because there are more police patrol on the streets.</p>
+<p>Comparing these three cities, the first observation is that the arrest rate is much higher in Oakland in comparison to the two other cities for traffic violations. The shape of the bar chart in SD and SF is almost identical, with traffic arrest rates peaking during early morning and night times. Oakland is a bit different, although early morning arrest rates is still the highest by proportion. It seems like afternoon and evening traffic violation arrest rates are also high.</p>
 </section>
 <section id="driver-age-time-of-day" class="level2">
 <h2 class="anchored" data-anchor-id="driver-age-time-of-day">Driver Age &amp; Time of Day</h2>
@@ -1268,7 +1269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>From the plot above, at first glance it seems like the age distribution is not too highly varied across times of day for both SD and SF. The shape of the box plots across time looks similar for both cities. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning (7:01am - 11:59am) is slightly higher for both SD and SF, at around 37 years old, and the afternoon (12pm - 5pm) is also slightly higher median age than the other times of day. The slight increase in average age for these two times makes sense given the age range of people who would be driving to work/ dropping kids off in the morning, then driving back in the afternoon. Also, the median age is slightly lower for nighttime drivers being closer to 25 years old, which also seems understandable because often younger drivers might drive out for nighttime activities with friends or trips and may find it more comfortable than older drivers to drive at darker, later times (although that does not mean it is safe to do so).</p>
-<p>The outliers are surprising for me (especially the fact that it reaches to 100 years old!). It is shocking there are people above 75 who are still driving in SD and SF. Perhaps are these mis-entered data points? It seems too old for people to be driving… I would be curious to look more into what types of arrests these outliers were for.</p>
+<p>The outliers are surprising for me (especially the fact that it reaches to 100 years old!). It is interesting there are people above 75 who are still driving in SD and SF, I did not know there are lots of people still driving at an older age. I would be curious to look more into what types of arrests these outliers were for.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -1278,6 +1279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Credits for data source: <a href="https://openpolicing.stanford.edu/">Open Policing Project</a> <a href="https://openpolicing.stanford.edu/data/">Database Information Link</a></p>
 <p>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al.&nbsp;2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.</p>
 
 
@@ -1864,181 +1866,188 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a>Using the organized data, I will plot a box plot that shows the proportion of traffic violation and DUI arrests during different times of day in SF.</span>
+<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a>Using the organized data, I will plot a bar chart that shows the proportion of traffic violation and DUI arrests in different times of day in SF.</span>
 <span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a>stops_by_time <span class="sc">|&gt;</span></span>
-<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">time_of_day =</span> <span class="fu">factor</span>(time_of_day, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Early morning"</span>, <span class="st">"Morning"</span>, <span class="st">"Afternoon"</span>, <span class="st">"Evening"</span>, <span class="st">"Night"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> arrest_rate, <span class="at">color =</span> reason_for_stop)) <span class="sc">+</span></span>
-<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Time of day"</span>,</span>
-<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Arrest Rate"</span>,</span>
-<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Arrest Reason"</span>,</span>
-<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average arrest rates for traffic violations and DUI for given time of day in SF"</span>,</span>
-<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
-<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a>stops_by_time <span class="sc">|&gt;</span></span>
+<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">time_of_day =</span> <span class="fu">factor</span>(time_of_day, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Early morning"</span>, <span class="st">"Morning"</span>, <span class="st">"Afternoon"</span>, <span class="st">"Evening"</span>, <span class="st">"Night"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> arrest_rate, <span class="at">fill =</span> reason_for_stop)) <span class="sc">+</span></span>
+<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Time of day"</span>,</span>
+<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Arrest Rate"</span>,</span>
+<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>        <span class="at">fill =</span> <span class="st">"Reason for stop"</span>,</span>
+<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average arrest rates for traffic violations and DUI for given time of day in SF"</span>,</span>
+<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
+<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
 <span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a>It can be seen from the box plot above that early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where there are the most arrests. Proportionately there are a lot more arrests for DUI than for moving violations the two times. I really wonder why there is such a stark difference, given that the sheer quantity of arrests for traffic violations was a lot more than DUI. There are a few possible reasons why this distribution of arrests across time might be the case, one key reason being how dark it is during these two times of day. Given how minimal streetlamps there are, especially on highways in California, and how dark the roads could get, it makes sense that early morning and night times there are more crashes because of difficulty driving in the dark. Also, given that there are usually less cars on the road during this time of day, drivers are perhaps less cautious. In terms of DUI, the proportionately large number of arrests during this time might be because people tend to drink in the evening, and get caught driving after they drink (I think less people drink and drive during the day).</span>
+<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a>All three cities above had traffic violations (or moving violations) listed as a clear reason for stop, so I will now be comparing San Francisco, Oakland, and San Diego. It will also be a comparison of the proportion of arrests at different times of day, but only for traffic violations and faceted by city.</span>
+<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a>The bar chart above shows the arrest rate, meaning the share of stops that ended in an arrest, for moving violations and DUI checks at different times of day in San Francisco. Early morning, between 2:00am - 7:00am, and night time between 10pm - 1:59am are the two times of day where the arrest rates are the highest. DUI arrests have a much higher arrest rate than for moving violations at every time of day. About 19% of early morning DUI checks ended in an arrest, compared to about 8% in the morning, while moving violations never exceeded about 2%. </span>
 <span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a><span class="in">```{sql}</span></span>
-<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a><span class="co">--| connection: con_traffic</span></span>
-<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a><span class="co">--| output.var: "stops_by_time_traffic"</span></span>
-<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Francisco'</span> <span class="kw">AS</span> city,</span>
-<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span></span>
-<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
-<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
-<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
-<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
-<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
-<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
-<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
-<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
-<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a>       reason_for_stop,</span>
-<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(arrest_made) <span class="kw">AS</span> arrest_rate</span>
-<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
-<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> reason_for_stop <span class="op">=</span> <span class="st">'Moving Violation'</span></span>
-<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop</span>
-<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'Oakland'</span> <span class="kw">AS</span> city,</span>
-<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span></span>
-<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
-<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
-<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
-<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
-<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
-<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
-<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
-<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
-<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a>       reason_for_stop,</span>
-<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(arrest_made) <span class="kw">AS</span> arrest_rate</span>
-<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_oakland_2020_04_01</span>
-<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> reason_for_stop <span class="op">=</span> <span class="st">'Traffic Violation'</span></span>
-<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop</span>
-<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Diego'</span> <span class="kw">AS</span> city,</span>
-<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span></span>
-<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
-<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
-<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
-<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
-<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
-<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
-<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
-<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
-<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a>       reason_for_stop,</span>
-<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
-<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(arrest_made) <span class="kw">AS</span> arrest_rate</span>
-<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_diego_2020_04_01</span>
-<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> reason_for_stop <span class="op">=</span> <span class="st">'Moving Violation'</span></span>
-<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop</span>
-<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a>Again, using the organized data I will plot a box plot faceted by city that shows the proportion of traffic violation arrests during different times of day.</span>
+<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a>This plot only shows the proportion of stops that led to an arrest. It does not show how many stops happened, and it can't tell us why the rates differ. To understand these proportions better, I would want to know more, such as how many drivers are on the road at each time of day and how many stops police make in each time period.</span>
+<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a>All three cities above had traffic violations (or moving violations) listed as a clear reason for stop, so I will now be comparing San Francisco, Oakland, and San Diego. It will also be a comparison of the proportion of arrests at different times of day, but only for traffic violations and faceted by city.</span>
+<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a><span class="in">```{sql}</span></span>
+<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a><span class="co">--| connection: con_traffic</span></span>
+<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a><span class="co">--| output.var: "stops_by_time_traffic"</span></span>
+<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Francisco'</span> <span class="kw">AS</span> city,</span>
+<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span></span>
+<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
+<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
+<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
+<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
+<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
+<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
+<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
+<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
+<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a>       reason_for_stop,</span>
+<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
+<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(arrest_made) <span class="kw">AS</span> arrest_rate</span>
+<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
+<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> reason_for_stop <span class="op">=</span> <span class="st">'Moving Violation'</span></span>
+<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop</span>
+<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
+<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'Oakland'</span> <span class="kw">AS</span> city,</span>
+<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span></span>
+<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
+<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
+<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
+<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
+<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
+<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
+<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
+<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
+<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a>       reason_for_stop,</span>
+<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
+<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(arrest_made) <span class="kw">AS</span> arrest_rate</span>
+<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_oakland_2020_04_01</span>
+<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> reason_for_stop <span class="op">=</span> <span class="st">'Traffic Violation'</span></span>
+<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop</span>
+<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
+<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Diego'</span> <span class="kw">AS</span> city,</span>
+<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span></span>
+<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
+<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
+<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
+<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
+<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
+<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
+<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
+<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
+<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a>       reason_for_stop,</span>
+<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n_stops,</span>
+<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(arrest_made) <span class="kw">AS</span> arrest_rate</span>
+<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_diego_2020_04_01</span>
+<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> reason_for_stop <span class="op">=</span> <span class="st">'Moving Violation'</span></span>
+<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> time_of_day, reason_for_stop</span>
 <span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a>stops_by_time_traffic <span class="sc">|&gt;</span></span>
-<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">time_of_day =</span> <span class="fu">factor</span>(time_of_day, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Early morning"</span>, <span class="st">"Morning"</span>, <span class="st">"Afternoon"</span>, <span class="st">"Evening"</span>, <span class="st">"Night"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> arrest_rate)) <span class="sc">+</span></span>
-<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> city) <span class="sc">+</span></span>
-<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Time of day"</span>,</span>
-<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Arrest Rate"</span>,</span>
-<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average arrest rates for traffic violations for given time of day in SF vs SD vs Oakland"</span>,</span>
-<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
-<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a>Comparing these three cities, the first observation is that the arrest rate is much higher in Oakland in comparison to the two other cities for traffic violations. The shape of the bar chart in SD and SF is almost identical, with traffic arrests peaking during early morning and night times. I think the reasons may be similar to what I described above, including darkness, being less cautious and driving faster... etc. Oakland is a bit different, although early morning arrests is still the highest by proportion. It seems like afternoon and evening traffic violation arrests are also common. Given the relatively higher number of arrests in Oakland, I might assume that one reasons that arrests are more distributed is because there are more police patrol on the streets.</span>
-<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a><span class="fu">## Driver Age &amp; Time of Day</span></span>
-<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a>In this next section, I am curious if there is a pattern in driver age throughout arrests in different times of day. This time, the reason for arrest doesn't matter, just the age of the driver that was pulled over. San Franciso and San Diego data tables have age as a variable, so I will be comparing these two cities.</span>
-<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a>Similarly as the section above, the code below categorizes time of arrest into different times of day displays all ages of drivers who get arrested during each time into a "ages_by_time" table for SF and SD.</span>
-<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-258"><a href="#cb14-258" aria-hidden="true" tabindex="-1"></a><span class="in">```{sql}</span></span>
-<span id="cb14-259"><a href="#cb14-259" aria-hidden="true" tabindex="-1"></a><span class="co">--| connection: con_traffic</span></span>
-<span id="cb14-260"><a href="#cb14-260" aria-hidden="true" tabindex="-1"></a><span class="co">--| output.var: "ages_by_time"</span></span>
-<span id="cb14-261"><a href="#cb14-261" aria-hidden="true" tabindex="-1"></a><span class="co">--| max.print: -1</span></span>
-<span id="cb14-262"><a href="#cb14-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-263"><a href="#cb14-263" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Francisco'</span> <span class="kw">AS</span> city,</span>
-<span id="cb14-264"><a href="#cb14-264" aria-hidden="true" tabindex="-1"></a>      <span class="cf">CASE</span></span>
-<span id="cb14-265"><a href="#cb14-265" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
-<span id="cb14-266"><a href="#cb14-266" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
-<span id="cb14-267"><a href="#cb14-267" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
-<span id="cb14-268"><a href="#cb14-268" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
-<span id="cb14-269"><a href="#cb14-269" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
-<span id="cb14-270"><a href="#cb14-270" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
-<span id="cb14-271"><a href="#cb14-271" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
-<span id="cb14-272"><a href="#cb14-272" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
-<span id="cb14-273"><a href="#cb14-273" aria-hidden="true" tabindex="-1"></a>       subject_age</span>
-<span id="cb14-274"><a href="#cb14-274" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
-<span id="cb14-275"><a href="#cb14-275" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb14-276"><a href="#cb14-276" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> subject_age <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb14-277"><a href="#cb14-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-278"><a href="#cb14-278" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
-<span id="cb14-279"><a href="#cb14-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-280"><a href="#cb14-280" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Diego'</span> <span class="kw">AS</span> city,</span>
-<span id="cb14-281"><a href="#cb14-281" aria-hidden="true" tabindex="-1"></a>      <span class="cf">CASE</span></span>
-<span id="cb14-282"><a href="#cb14-282" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
-<span id="cb14-283"><a href="#cb14-283" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
-<span id="cb14-284"><a href="#cb14-284" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
-<span id="cb14-285"><a href="#cb14-285" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
-<span id="cb14-286"><a href="#cb14-286" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
-<span id="cb14-287"><a href="#cb14-287" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
-<span id="cb14-288"><a href="#cb14-288" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
-<span id="cb14-289"><a href="#cb14-289" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
-<span id="cb14-290"><a href="#cb14-290" aria-hidden="true" tabindex="-1"></a>       subject_age</span>
-<span id="cb14-291"><a href="#cb14-291" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_diego_2020_04_01</span>
-<span id="cb14-292"><a href="#cb14-292" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
-<span id="cb14-293"><a href="#cb14-293" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> subject_age <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;</span>
-<span id="cb14-294"><a href="#cb14-294" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-295"><a href="#cb14-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-296"><a href="#cb14-296" aria-hidden="true" tabindex="-1"></a>Then I will make a boxplot using the organized data.</span>
-<span id="cb14-297"><a href="#cb14-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-300"><a href="#cb14-300" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-301"><a href="#cb14-301" aria-hidden="true" tabindex="-1"></a>ages_by_time <span class="sc">|&gt;</span></span>
-<span id="cb14-302"><a href="#cb14-302" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">time_of_day =</span> <span class="fu">factor</span>(time_of_day, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Early morning"</span>, <span class="st">"Morning"</span>, <span class="st">"Afternoon"</span>, <span class="st">"Evening"</span>, <span class="st">"Night"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb14-303"><a href="#cb14-303" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> subject_age)) <span class="sc">+</span></span>
-<span id="cb14-304"><a href="#cb14-304" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
-<span id="cb14-305"><a href="#cb14-305" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> city) <span class="sc">+</span></span>
-<span id="cb14-306"><a href="#cb14-306" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb14-307"><a href="#cb14-307" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Time of day"</span>,</span>
-<span id="cb14-308"><a href="#cb14-308" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Age of driver"</span>,</span>
-<span id="cb14-309"><a href="#cb14-309" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Driver ages for given time of day in SD &amp; SF"</span>,</span>
-<span id="cb14-310"><a href="#cb14-310" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
-<span id="cb14-311"><a href="#cb14-311" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb14-312"><a href="#cb14-312" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-313"><a href="#cb14-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-314"><a href="#cb14-314" aria-hidden="true" tabindex="-1"></a>From the plot above, at first glance it seems like the age distribution is not too highly varied across times of day for both SD and SF. The shape of the box plots across time looks similar for both cities. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning (7:01am - 11:59am) is slightly higher for both SD and SF, at around 37 years old, and the afternoon (12pm - 5pm) is also slightly higher median age than the other times of day. The slight increase in average age for these two times makes sense given the age range of people who would be driving to work/ dropping kids off in the morning, then driving back in the afternoon. Also, the median age is slightly lower for nighttime drivers being closer to 25 years old, which also seems understandable because often younger drivers might drive out for nighttime activities with friends or trips and may find it more comfortable than older drivers to drive at darker, later times (although that does not mean it is safe to do so).</span>
-<span id="cb14-315"><a href="#cb14-315" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-316"><a href="#cb14-316" aria-hidden="true" tabindex="-1"></a>The outliers are surprising for me (especially the fact that it reaches to 100 years old!). It is shocking there are people above 75 who are still driving in SD and SF. Perhaps are these mis-entered data points? It seems too old for people to be driving... I would be curious to look more into what types of arrests these outliers were for. </span>
-<span id="cb14-317"><a href="#cb14-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb14-321"><a href="#cb14-321" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-322"><a href="#cb14-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-323"><a href="#cb14-323" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a>Again, using the organized data I will plot a bar chart faceted by city that shows the proportion of traffic violation arrests during different times of day.</span>
+<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a>stops_by_time_traffic <span class="sc">|&gt;</span></span>
+<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">time_of_day =</span> <span class="fu">factor</span>(time_of_day, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Early morning"</span>, <span class="st">"Morning"</span>, <span class="st">"Afternoon"</span>, <span class="st">"Evening"</span>, <span class="st">"Night"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> arrest_rate)) <span class="sc">+</span></span>
+<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
+<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> city) <span class="sc">+</span></span>
+<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Time of day"</span>,</span>
+<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Arrest Rate"</span>,</span>
+<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Average arrest rates for traffic violations for given time of day in SF vs SD vs Oakland"</span>,</span>
+<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
+<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a>Comparing these three cities, the first observation is that the arrest rate is much higher in Oakland in comparison to the two other cities for traffic violations. The shape of the bar chart in SD and SF is almost identical, with traffic arrest rates peaking during early morning and night times. Oakland is a bit different, although early morning arrest rates is still the highest by proportion. It seems like afternoon and evening traffic violation arrest rates are also high. </span>
+<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a><span class="fu">## Driver Age &amp; Time of Day</span></span>
+<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a>In this next section, I am curious if there is a pattern in driver age throughout arrests in different times of day. This time, the reason for arrest doesn't matter, just the age of the driver that was pulled over. San Franciso and San Diego data tables have age as a variable, so I will be comparing these two cities.</span>
+<span id="cb14-256"><a href="#cb14-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-257"><a href="#cb14-257" aria-hidden="true" tabindex="-1"></a>Similarly as the section above, the code below categorizes time of arrest into different times of day displays all ages of drivers who get arrested during each time into a "ages_by_time" table for SF and SD.</span>
+<span id="cb14-258"><a href="#cb14-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-261"><a href="#cb14-261" aria-hidden="true" tabindex="-1"></a><span class="in">```{sql}</span></span>
+<span id="cb14-262"><a href="#cb14-262" aria-hidden="true" tabindex="-1"></a><span class="co">--| connection: con_traffic</span></span>
+<span id="cb14-263"><a href="#cb14-263" aria-hidden="true" tabindex="-1"></a><span class="co">--| output.var: "ages_by_time"</span></span>
+<span id="cb14-264"><a href="#cb14-264" aria-hidden="true" tabindex="-1"></a><span class="co">--| max.print: -1</span></span>
+<span id="cb14-265"><a href="#cb14-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-266"><a href="#cb14-266" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Francisco'</span> <span class="kw">AS</span> city,</span>
+<span id="cb14-267"><a href="#cb14-267" aria-hidden="true" tabindex="-1"></a>      <span class="cf">CASE</span></span>
+<span id="cb14-268"><a href="#cb14-268" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
+<span id="cb14-269"><a href="#cb14-269" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
+<span id="cb14-270"><a href="#cb14-270" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
+<span id="cb14-271"><a href="#cb14-271" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
+<span id="cb14-272"><a href="#cb14-272" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
+<span id="cb14-273"><a href="#cb14-273" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
+<span id="cb14-274"><a href="#cb14-274" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
+<span id="cb14-275"><a href="#cb14-275" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
+<span id="cb14-276"><a href="#cb14-276" aria-hidden="true" tabindex="-1"></a>       subject_age</span>
+<span id="cb14-277"><a href="#cb14-277" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_francisco_2020_04_01</span>
+<span id="cb14-278"><a href="#cb14-278" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb14-279"><a href="#cb14-279" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> subject_age <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb14-280"><a href="#cb14-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-281"><a href="#cb14-281" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span></span>
+<span id="cb14-282"><a href="#cb14-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-283"><a href="#cb14-283" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'San Diego'</span> <span class="kw">AS</span> city,</span>
+<span id="cb14-284"><a href="#cb14-284" aria-hidden="true" tabindex="-1"></a>      <span class="cf">CASE</span></span>
+<span id="cb14-285"><a href="#cb14-285" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NULL</span>        <span class="cf">THEN</span> <span class="kw">NULL</span></span>
+<span id="cb14-286"><a href="#cb14-286" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'02:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Night'</span></span>
+<span id="cb14-287"><a href="#cb14-287" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'07:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Early morning'</span></span>
+<span id="cb14-288"><a href="#cb14-288" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;</span>  <span class="st">'12:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Morning'</span></span>
+<span id="cb14-289"><a href="#cb14-289" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'17:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Afternoon'</span></span>
+<span id="cb14-290"><a href="#cb14-290" aria-hidden="true" tabindex="-1"></a>         <span class="cf">WHEN</span> <span class="st">`time`</span> <span class="op">&lt;=</span> <span class="st">'22:00:00'</span>  <span class="cf">THEN</span> <span class="st">'Evening'</span></span>
+<span id="cb14-291"><a href="#cb14-291" aria-hidden="true" tabindex="-1"></a>         <span class="cf">ELSE</span> <span class="st">'Night'</span></span>
+<span id="cb14-292"><a href="#cb14-292" aria-hidden="true" tabindex="-1"></a>       <span class="cf">END</span> <span class="kw">AS</span> time_of_day,</span>
+<span id="cb14-293"><a href="#cb14-293" aria-hidden="true" tabindex="-1"></a>       subject_age</span>
+<span id="cb14-294"><a href="#cb14-294" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ca_san_diego_2020_04_01</span>
+<span id="cb14-295"><a href="#cb14-295" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="st">`time`</span> <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb14-296"><a href="#cb14-296" aria-hidden="true" tabindex="-1"></a><span class="kw">AND</span> subject_age <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;</span>
+<span id="cb14-297"><a href="#cb14-297" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-298"><a href="#cb14-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-299"><a href="#cb14-299" aria-hidden="true" tabindex="-1"></a>Then I will make a boxplot using the organized data.</span>
+<span id="cb14-300"><a href="#cb14-300" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-303"><a href="#cb14-303" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-304"><a href="#cb14-304" aria-hidden="true" tabindex="-1"></a>ages_by_time <span class="sc">|&gt;</span></span>
+<span id="cb14-305"><a href="#cb14-305" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">time_of_day =</span> <span class="fu">factor</span>(time_of_day, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Early morning"</span>, <span class="st">"Morning"</span>, <span class="st">"Afternoon"</span>, <span class="st">"Evening"</span>, <span class="st">"Night"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb14-306"><a href="#cb14-306" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> time_of_day, <span class="at">y =</span> subject_age)) <span class="sc">+</span></span>
+<span id="cb14-307"><a href="#cb14-307" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb14-308"><a href="#cb14-308" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> city) <span class="sc">+</span></span>
+<span id="cb14-309"><a href="#cb14-309" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb14-310"><a href="#cb14-310" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Time of day"</span>,</span>
+<span id="cb14-311"><a href="#cb14-311" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Age of driver"</span>,</span>
+<span id="cb14-312"><a href="#cb14-312" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"Driver ages for given time of day in SD &amp; SF"</span>,</span>
+<span id="cb14-313"><a href="#cb14-313" aria-hidden="true" tabindex="-1"></a>        ) <span class="sc">+</span></span>
+<span id="cb14-314"><a href="#cb14-314" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb14-315"><a href="#cb14-315" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-316"><a href="#cb14-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-317"><a href="#cb14-317" aria-hidden="true" tabindex="-1"></a>From the plot above, at first glance it seems like the age distribution is not too highly varied across times of day for both SD and SF. The shape of the box plots across time looks similar for both cities. The median age of drivers across the times of day seems to be around 34/35 years old (which makes sense for how old drivers probably are in SD and SF, around working age), but the median age for drivers who drive in the morning (7:01am - 11:59am) is slightly higher for both SD and SF, at around 37 years old, and the afternoon (12pm - 5pm) is also slightly higher median age than the other times of day. The slight increase in average age for these two times makes sense given the age range of people who would be driving to work/ dropping kids off in the morning, then driving back in the afternoon. Also, the median age is slightly lower for nighttime drivers being closer to 25 years old, which also seems understandable because often younger drivers might drive out for nighttime activities with friends or trips and may find it more comfortable than older drivers to drive at darker, later times (although that does not mean it is safe to do so).</span>
+<span id="cb14-318"><a href="#cb14-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-319"><a href="#cb14-319" aria-hidden="true" tabindex="-1"></a>The outliers are surprising for me (especially the fact that it reaches to 100 years old!). It is interesting there are people above 75 who are still driving in SD and SF, I did not know there are lots of people still driving at an older age. I would be curious to look more into what types of arrests these outliers were for. </span>
+<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-323"><a href="#cb14-323" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a>DBI<span class="sc">::</span><span class="fu">dbDisconnect</span>(con_traffic, <span class="at">shutdown =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb14-325"><a href="#cb14-325" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb14-327"><a href="#cb14-327" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-328"><a href="#cb14-328" aria-hidden="true" tabindex="-1"></a>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.</span>
+<span id="cb14-328"><a href="#cb14-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-329"><a href="#cb14-329" aria-hidden="true" tabindex="-1"></a><span class="fu">## References</span></span>
+<span id="cb14-330"><a href="#cb14-330" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-331"><a href="#cb14-331" aria-hidden="true" tabindex="-1"></a>Credits for data source:</span>
+<span id="cb14-332"><a href="#cb14-332" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Open Policing Project</span><span class="co">](https://openpolicing.stanford.edu/)</span></span>
+<span id="cb14-333"><a href="#cb14-333" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Database Information Link</span><span class="co">](https://openpolicing.stanford.edu/data/)</span></span>
+<span id="cb14-334"><a href="#cb14-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-335"><a href="#cb14-335" aria-hidden="true" tabindex="-1"></a>Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
